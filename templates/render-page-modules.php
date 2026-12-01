@@ -14,8 +14,8 @@ while (have_rows('page_modules')) : the_row();
   $layout = get_row_layout();
   $opts = [
     'name'       => $layout,
-    'container'  => in_array($layout, ['carousel_w', 'c_hormonal', 'c_non_hormonal'], true) ? 'none' : (get_sub_field('container') ?: 'container-lg'),
-    'padding_y'  => get_sub_field('padding_y') ?: 'py-5',
+    'container'  => in_array($layout, ['carousel_w', 'c_hormonal', 'c_non_hormonal', 'footer'], true) ? 'none' : (get_sub_field('container') ?: 'container-lg'),
+    'padding_y'  => $layout === 'footer' ? 'py-0' : (get_sub_field('padding_y') ?: 'py-5'),
     'bg'         => get_sub_field('background') ?: 'none',
     'id'         => get_sub_field('id-anchor') ?: '',
     'show_on'    => get_sub_field('show-on') ?: 'everywhere',
@@ -57,6 +57,9 @@ while (have_rows('page_modules')) : the_row();
 
     case 'body_mind':
       get_template_part('template-parts/flex/layout', 'body-mind'); break;
+
+    case 'footer':
+      get_template_part('template-parts/flex/layout', 'footer'); break;
 
     case 'button':
       get_template_part('template-parts/flex/layout', 'button'); break;
